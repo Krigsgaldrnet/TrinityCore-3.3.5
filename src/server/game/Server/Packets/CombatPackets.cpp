@@ -103,3 +103,10 @@ void WorldPackets::Combat::SetSheathed::Read()
 {
     _worldPacket >> CurrentSheathState;
 }
+
+WorldPacket const* WorldPackets::Combat::ThreatClear::Write()
+{
+    _worldPacket << UnitGUID.WriteAsPacked();
+
+    return &_worldPacket;
+}
